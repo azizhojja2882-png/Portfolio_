@@ -1,1 +1,289 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZIZ DESIGN — Portfolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#0b0b10;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+.background{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background:linear-gradient(125deg,#0b0b10,#24133b,#102b35,#0b0b10);
+ background-size:400% 400%;
+ animation:bg 16s ease infinite;
+}
+@keyframes bg{
+ 0%,100%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:25px 6%;
+ border-bottom:1px solid #ffffff20;
+}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px}
+.logo span{color:#c5ff63}
+header a{color:white;text-decoration:none}
+.hero{
+ padding:100px 20px 60px;
+ text-align:center;
+}
+.hero h1{
+ font-size:clamp(45px,9vw,115px);
+ letter-spacing:-4px;
+ line-height:1;
+}
+.hero h1 span{
+ background:linear-gradient(90deg,#fff,#c5ff63,#9caaff,#fff);
+ background-size:300%;
+ background-clip:text;
+ -webkit-text-fill-color:transparent;
+ animation:bg 7s infinite;
+}
+.hero p{
+ color:#b5b5c2;
+ margin:25px auto;
+ max-width:650px;
+ line-height:1.7;
+}
+.filters{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:20px;
+}
+button{
+ border:1px solid #ffffff30;
+ border-radius:30px;
+ padding:12px 23px;
+ background:#ffffff08;
+ color:white;
+ cursor:pointer;
+ transition:.3s;
+}
+button:hover,button.active{
+ background:#c5ff63;
+ color:#101010;
+ transform:scale(1.05);
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:28px;
+ max-width:1400px;
+ margin:auto;
+ padding:40px 5% 90px;
+}
+.card{
+ position:relative;
+ overflow:hidden;
+ border-radius:22px;
+ background:#17171e;
+ border:1px solid #ffffff18;
+ cursor:pointer;
+ transition:transform .4s,box-shadow .4s;
+}
+.card:hover{
+ transform:translateY(-8px) scale(1.025);
+ box-shadow:0 15px 50px #aaff3325;
+}
+.picture{
+ position:relative;
+ overflow:hidden;
+ aspect-ratio:3/4;
+ background:#24242c;
+}
+.picture img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:transform .7s;
+}
+.card:hover img{transform:scale(1.08)}
+.picture::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(115deg,transparent 30%,#ffffff45 50%,transparent 70%);
+ transform:translateX(-120%);
+ pointer-events:none;
+}
+.card:hover .picture::after{
+ animation:shine .9s forwards;
+}
+@keyframes shine{
+ to{transform:translateX(120%)}
+}
+.info{padding:22px}
+.info small{
+ color:#c5ff63;
+ text-transform:uppercase;
+ letter-spacing:2px;
+}
+.info h2{margin:10px 0;font-size:24px}
+.info p{color:#aaa;line-height:1.5;font-size:14px}
+footer{
+ text-align:center;
+ padding:40px;
+ color:#aaa;
+ border-top:1px solid #ffffff20;
+}
+.modal{
+ position:fixed;
+ inset:0;
+ background:#000e;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:100;
+ padding:30px;
+ backdrop-filter:blur(15px);
+}
+.modal.open{display:flex}
+.modal img{
+ max-width:95%;
+ max-height:90vh;
+ object-fit:contain;
+ border-radius:12px;
+}
+.close{
+ position:absolute;
+ top:20px;
+ right:20px;
+ font-size:25px;
+}
+@media(max-width:600px){
+ .hero{padding:65px 15px 30px}
+ .hero h1{letter-spacing:-2px}
+ .gallery{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+ animation:none!important;
+ transition:none!important;
+ }
+}
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<header>
+ <div class="logo">AZIZ<span>.</span>DESIGN</div>
+ <a href="#works">Портфолио ↗</a>
+</header>
+
+<section class="hero">
+ <h1>DESIGN<br><span>THAT SELLS.</span></h1>
+ <p>
+ Графический дизайн, рекламные креативы
+ и визуальные концепции для маркетплейсов.
+ Композиция, типографика и внимание к деталям.
+ </p>
+ <a href="#works"><button>Смотреть работы ↓</button></a>
+</section>
+
+<section class="filters" id="works">
+ <button class="active" data-filter="all">Все работы</button>
+ <button data-filter="tech">Техника</button>
+ <button data-filter="beauty">Красота</button>
+ <button data-filter="fashion">Стиль</button>
+ <button data-filter="home">Для дома</button>
+</section>
+
+<div class="gallery" id="gallery"></div>
+
+<footer>
+ <h2>AZIZ DESIGN</h2>
+ <p style="margin-top:15px">
+ Демонстрационные дизайн-концепты · AI-assisted visuals
+ </p>
+ <p style="margin-top:10px">© 2026</p>
+</footer>
+
+<div class="modal" id="modal">
+ <button class="close" id="close">✕</button>
+ <img id="preview" alt="Просмотр работы">
+</div>
+
+<script>
+const projects = [
+ ["Наушники","tech","headphones.jpg","Премиальная предметная композиция"],
+ ["Смартфон","tech","phone.jpg","Минимализм и естественное освещение"],
+ ["Наручные часы","fashion","watch.jpg","Элегантная типографика"],
+ ["Парфюмерия","beauty","perfume.jpg","Тёплая цветокоррекция"],
+ ["Кроссовки","fashion","shoes.jpg","Динамичная рекламная композиция"],
+ ["Кофемашина","home","coffee.jpg","Атмосферная предметная съёмка"],
+ ["Рюкзак","fashion","backpack.jpg","Современная инфографика"],
+ ["Шуруповёрт","tech","drill.jpg","Контрастный промышленный дизайн"],
+ ["Сыворотка","beauty","serum.jpg","Нежная эстетика и мягкий свет"],
+ ["Ноутбук","tech","laptop.jpg","Технологичный визуальный стиль"],
+ ["Смарт-часы","tech","smartwatch.jpg","Дизайн цифрового продукта"],
+ ["Чемодан","fashion","suitcase.jpg","Коммерческая рекламная графика"]
+];
+
+const gallery = document.getElementById("gallery");
+const modal = document.getElementById("modal");
+const preview = document.getElementById("preview");
+
+function render(filter="all"){
+ gallery.innerHTML="";
+ projects.filter(p=>filter==="all"||p[1]===filter)
+ .forEach(p=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`
+   <div class="picture">
+    <img src="./images/${p[2]}" alt="${p[0]}" loading="lazy">
+   </div>
+   <div class="info">
+    <small>Product design</small>
+    <h2>${p[0]}</h2>
+    <p>${p[3]}</p>
+   </div>`;
+  card.onclick=()=>{
+   preview.src="./images/"+p[2];
+   modal.classList.add("open");
+  };
+  gallery.appendChild(card);
+ });
+}
+
+document.querySelectorAll("[data-filter]").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  render(btn.dataset.filter);
+ };
+});
+
+document.getElementById("close").onclick=()=>{
+ modal.classList.remove("open");
+};
+
+modal.onclick=e=>{
+ if(e.target===modal)modal.classList.remove("open");
+};
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")modal.classList.remove("open");
+});
+
+render();
+</script>
+</body>
+</html>
+
